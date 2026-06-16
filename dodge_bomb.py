@@ -26,6 +26,7 @@ def check_bound(rct: pg.Rect) -> tuple[bool, bool]:
 
 def gameover(screen: pg.Surface):
     Surface = pg.Surface((1100, 650))
+    Surface.fill(0,0,0)
     Surface.set_alpha(200)
     font = pg.font.Font(None,80)
     txt_surface = font.render("Game Over",True,(250,250,250))  #フォントの大きさ
@@ -47,8 +48,8 @@ def main():
     kk_rct.center = 300, 200
 
    
-def init_bb_imgs():
-    tuple[list[pg.Surface], list[int]]
+# def init_bb_imgs():
+#     tuple[list[pg.Surface], list[int]]
 
     bb_img = pg.Surface((20, 20))  # 爆弾用の空のSurface
     pg.draw.circle(bb_img, (255, 0, 0), (10, 10), 10)  # 半径10の赤い円を描画
