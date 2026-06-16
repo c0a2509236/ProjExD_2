@@ -47,6 +47,9 @@ def main():
     kk_rct.center = 300, 200
 
    
+def init_bb_imgs():
+    tuple[list[pg.Surface], list[int]]
+
     bb_img = pg.Surface((20, 20))  # 爆弾用の空のSurface
     pg.draw.circle(bb_img, (255, 0, 0), (10, 10), 10)  # 半径10の赤い円を描画
     bb_img.set_colorkey((0, 0, 0))
@@ -63,7 +66,7 @@ def main():
             if event.type == pg.QUIT: 
                 return
             if kk_rct.colliderect(bb_rct):# こうかとんRectと爆弾Rectが重なったら
-                gameover(screen)
+                gameover(screen)  #関数の呼び出し
                 print("ゲームオーバー")
                 return
         screen.blit(bg_img, [0, 0]) 
