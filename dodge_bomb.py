@@ -47,6 +47,9 @@ def main():
         for event in pg.event.get():
             if event.type == pg.QUIT: 
                 return
+            if kk_rct.colliderect(bb_rct):  # こうかとんRectと爆弾Rectが重なったら
+                print("ゲームオーバー")
+                return
         screen.blit(bg_img, [0, 0]) 
 
         key_lst = pg.key.get_pressed()
@@ -64,6 +67,8 @@ def main():
                 sum_mv[0] += mv[0]  #横方向の移動量
                 sum_mv[1] += mv[1]  #縦方向の移動量
         kk_rct.move_ip(sum_mv)
+        if check_bound(kk_rct) != (True, True):
+            kk_rct.move_ip(-sum_mv[0], -sum_mv[1])
         screen.blit(kk_img, kk_rct)
         
         
